@@ -1,4 +1,4 @@
-name: Build Lexi APK
+name: Build MedLex APK
 
 on:
   workflow_dispatch:
@@ -37,7 +37,7 @@ jobs:
         run: |
           sdkmanager "platform-tools" "platforms;android-35" "build-tools;35.0.0"
 
-      - name: Extract Lexi project
+      - name: Extract MedLex project
         run: |
           unzip -oq lexi_project.zip -d source
 
@@ -64,5 +64,5 @@ jobs:
       - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
-          name: Lexi-APK
+          name: MedLex-APK
           path: ${{ env.PROJECT_DIR }}/app/build/outputs/apk/debug/app-debug.apk
